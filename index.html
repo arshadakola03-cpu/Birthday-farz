@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Farzeen 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: #0d1117;
+        font-family: "Courier New", monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #00ffcc;
+        flex-direction: column;
+    }
+
+    .container {
+        background: #161b22;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,255,204,0.4);
+        width: 90%;
+        max-width: 420px;
+        margin-bottom: 15px;
+    }
+
+    .header {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+
+    #text {
+        font-size: 16px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        min-height: 220px;
+    }
+
+    .cursor {
+        display: inline-block;
+        width: 8px;
+        background: #00ffcc;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0% { opacity: 1; }
+        50% { opacity: 0; }
+        100% { opacity: 1; }
+    }
+
+    /* WhatsApp Button */
+    .whatsapp-btn {
+        background: #25D366;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .whatsapp-btn:hover {
+        opacity: 0.9;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+    </div>
+
+    <div id="text"></div>
+    <span class="cursor"></span>
+
+</div>
+
+<!-- WhatsApp Button -->
+<button class="whatsapp-btn" onclick="shareWhatsApp()">
+    📲 Share on WhatsApp
+</button>
+
+<script>
+
+const message = `
+Initializing Birthday Program...
+
+Loading love.exe ❤
+Loading wishes.dll 🎉
+Loading memories.sys ✨
+
+--------------------------------
+
+Dear Farzeen Saba 💖,
+
+🎂 Happy Birthday! 🎂
+
+May your life be filled with:
+✔ Success
+✔ Happiness
+✔ Health
+✔ Love
+
+You are truly special ✨
+Keep smiling always 😊
+
+From: Someone who cares 💙
+
+--------------------------------
+
+Program Completed Successfully ✔
+`;
+
+let i = 0;
+const speed = 40;
+const textDiv = document.getElementById("text");
+
+function typeEffect() {
+    if (i < message.length) {
+        textDiv.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeEffect, speed);
+    }
+}
+
+typeEffect();
+
+/* WhatsApp Share */
+function shareWhatsApp() {
+
+    const text = `🎉 Happy Birthday Farzeen Saba! 🎂💖
+
+I made something special for you 💝
+
+Open this link:
+${window.location.href}`;
+
+    const url = "https://wa.me/?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
